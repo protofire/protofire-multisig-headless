@@ -3,6 +3,7 @@ import type { ChainInfo } from '@safe-global/safe-gateway-typescript-sdk'
 import { hexValue } from '@ethersproject/bytes'
 import { getAllWallets, getRecommendedInjectedWallets } from '@/hooks/wallets/wallets'
 import type { EnvState } from '@/store/settingsSlice'
+import { BRAND_NAME } from '@/config/constants'
 
 let onboard: OnboardAPI | null = null
 
@@ -40,9 +41,9 @@ export const createOnboard = (
     },
 
     appMetadata: {
-      name: 'Eternal Safe',
-      icon: location.origin + '/images/safe-logo-green.png',
-      description: 'Eternal Safe is a decentralized fork of Safe{Wallet}.',
+      name: BRAND_NAME,
+      icon: location.origin + '/images/logo-round.svg',
+      description: `${BRAND_NAME} – smart contract wallet for Ethereum (ex-Gnosis Safe multisig)`,
       recommendedInjectedWallets: getRecommendedInjectedWallets(),
     },
 

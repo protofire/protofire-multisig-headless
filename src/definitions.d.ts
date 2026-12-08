@@ -12,6 +12,7 @@ declare global {
       isConnected?: () => boolean
     }
     dataLayer?: any[]
+    gtag?: (...args: any[]) => void
   }
 }
 

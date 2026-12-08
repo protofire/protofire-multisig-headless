@@ -4,6 +4,7 @@ import type { ReactElement } from 'react'
 import { useCurrentChain } from '@/hooks/useChains'
 
 import css from './styles.module.css'
+import { BRAND_NAME } from '@/config/constants'
 
 const SafeAppsHeader = (): ReactElement => {
   const chain = useCurrentChain()
@@ -16,7 +17,7 @@ const SafeAppsHeader = (): ReactElement => {
 
         <Typography className={css.subtitle}>
           Add and manage custom Safe Apps for your Safe Account. Note: custom Safe Apps may make calls to external APIs.
-          You use Safe Apps via Eternal Safe at your own risk.
+          You use Safe Apps via {BRAND_NAME} at your own risk.
         </Typography>
       </Box>
     </>

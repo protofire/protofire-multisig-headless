@@ -33,7 +33,8 @@
     "@web3-onboard/common": "^2.4.1",
     "@web3-onboard/trezor/**/protobufjs": "^7.2.4",
     "crypto-es": "^2.1.0",
-    "crypto-js": "^4.2.0"
+    "crypto-js": "^4.2.0",
+    "@safe-global/safe-deployments": "1.37.63"
   },
   "dependencies": {
     "@bokuweb/zstd-wasm": "^0.0.27",
@@ -50,7 +51,7 @@
     "@reown/walletkit": "^1.2.1",
     "@safe-global/protocol-kit": "1.3.0",
     "@safe-global/safe-apps-sdk": "^9.0.0-next.1",
-    "@safe-global/safe-deployments": "1.37.30",
+    "@safe-global/safe-deployments": "1.37.63",
     "@safe-global/safe-gateway-typescript-sdk": "^3.13.3",
     "@safe-global/safe-modules-deployments": "^1.2.0",
     "@sentry/react": "^7.91.0",
@@ -88,6 +89,7 @@
     "react-dom": "18.2.0",
     "react-dropzone": "^14.2.3",
     "react-hook-form": "7.41.1",
+    "react-markdown": "^10.1.0",
     "react-papaparse": "^4.0.2",
     "react-qr-reader": "2.2.1",
     "react-redux": "^8.0.5",

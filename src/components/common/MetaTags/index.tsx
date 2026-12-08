@@ -1,10 +1,10 @@
-import { IS_PRODUCTION } from '@/config/constants'
+import { BRAND_NAME, IS_PRODUCTION } from '@/config/constants'
 import { ContentSecurityPolicy, StrictTransportSecurity } from '@/config/securityHeaders'
 import lightPalette from '@/components/theme/lightPalette'
 import darkPalette from '@/components/theme/darkPalette'
 
-const descriptionText = 'Eternal Safe is a decentralized fork of Safe{Wallet}.'
-const titleText = 'Eternal Safe'
+const descriptionText = `${BRAND_NAME} is a trusted smart account wallet on multiple EVMs.`
+const titleText = BRAND_NAME
 
 const MetaTags = () => (
   <>
@@ -15,6 +15,7 @@ const MetaTags = () => (
     <meta name="og:description" content={descriptionText} />
     <meta name="og:title" content={titleText} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@protofire" />
     <meta name="twitter:title" content={titleText} />
     <meta name="twitter:description" content={descriptionText} />
     <meta name="twitter:image" content="/images/social-share.png" />

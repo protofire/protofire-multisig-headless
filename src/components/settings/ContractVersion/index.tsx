@@ -1,6 +1,6 @@
 import { Box, SvgIcon, Typography, Alert, AlertTitle, Skeleton, Link } from '@mui/material'
 import { ImplementationVersionState } from '@safe-global/safe-gateway-typescript-sdk'
-import { LATEST_SAFE_VERSION, REPO_LATEST_RELEASE_URL } from '@/config/constants'
+import { LATEST_SAFE_VERSION, REPO_LATEST_RELEASE_URL, BRAND_NAME } from '@/config/constants'
 import useSafeInfo from '@/hooks/useSafeInfo'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import InfoIcon from '@/public/images/notifications/info.svg'
@@ -37,7 +37,7 @@ export const ContractVersion = () => {
               icon={<SvgIcon component={InfoIcon} inheritViewBox color="secondary" />}
             >
               <AlertTitle sx={{ fontWeight: 700 }}>
-                This version of Eternal Safe works best with Safe version {LATEST_SAFE_VERSION}.
+                This version of {BRAND_NAME} works best with Safe version {LATEST_SAFE_VERSION}.
               </AlertTitle>
 
               <Typography>
@@ -50,14 +50,14 @@ export const ContractVersion = () => {
               icon={<SvgIcon component={InfoIcon} inheritViewBox color="secondary" />}
             >
               <AlertTitle sx={{ fontWeight: 700 }}>
-                This version of Eternal Safe works best with {LATEST_SAFE_VERSION}.
+                This version of {BRAND_NAME} works best with {LATEST_SAFE_VERSION}.
               </AlertTitle>
 
               <Typography>
-                You appear to be using an unsupported version of Safe, which may cause issues using Eternal Safe. You
+                You appear to be using an unsupported version of Safe, which may cause issues using {BRAND_NAME}. You
                 can continue to use it at your own risk or{' '}
                 <Link href={REPO_LATEST_RELEASE_URL} target="_blank" rel="noreferrer">
-                  check if there is a newer version of Eternal Safe
+                  check if there is a newer version of {BRAND_NAME}
                 </Link>
                 .
               </Typography>

@@ -6,13 +6,13 @@ export const IS_DEV = process.env.NODE_ENV === 'development'
 // Magic numbers
 export const POLLING_INTERVAL = 15_000
 export const BASE_TX_GAS = 21_000
-export const LS_NAMESPACE = 'ETERNALSAFE__'
+export const LS_NAMESPACE = 'PROTOFIRE_MULTISIG__'
 export const LATEST_SAFE_VERSION = process.env.NEXT_PUBLIC_SAFE_VERSION || '1.4.1'
 
 // Wallets
 export const WC_PROJECT_ID = process.env.NEXT_PUBLIC_WC_PROJECT_ID || ''
-export const TREZOR_APP_URL = 'eternalsafe.eth'
-export const TREZOR_EMAIL = 'devanon@eternalsafe.eth'
+export const TREZOR_APP_URL = 'protofiremultisig.io'
+export const TREZOR_EMAIL = 'safeDeployments@protofire.io'
 
 // Safe Token
 export const SAFE_TOKEN_ADDRESSES: { [chainId: string]: string } = {
@@ -61,9 +61,17 @@ export const RECOVERY_FEEDBACK_FORM =
 export const DISCORD_URL = 'https://chat.safe.global'
 export const TWITTER_URL = 'https://twitter.com/safe'
 
+// Branding
+export const BRAND_NAME = process.env.NEXT_PUBLIC_BRAND_NAME || 'Protofire Multisig'
+
+// Google Analytics (loaded only after the user consents to analytics cookies)
+export const PROD_GA_TRACKING_ID = process.env.NEXT_PUBLIC_PROD_GA_TRACKING_ID || ''
+export const TEST_GA_TRACKING_ID = process.env.NEXT_PUBLIC_TEST_GA_TRACKING_ID || ''
+export const GA_TRACKING_ID = IS_PRODUCTION ? PROD_GA_TRACKING_ID : TEST_GA_TRACKING_ID
+export const GA_COOKIE_EXPIRES_SECONDS = Number(process.env.NEXT_PUBLIC_GA_COOKIE_EXPIRES_SECONDS) || 36288000
+
 // Eternal Safe
-export const REPO_URL = 'https://github.com/eternalsafe/wallet'
-export const REPO_DISCUSSIONS_URL = `${REPO_URL}/discussions/10`
+export const REPO_URL = 'https://github.com/protofire/protofire-multisig-headless'
 export const REPO_LATEST_RELEASE_URL = `${REPO_URL}/releases/latest`
 export const DEFAULT_IPFS_GATEWAY = 'https://dweb.link'
 export const DEFAULT_TOKENLIST_IPNS = 'ipns/tokens.uniswap.org'

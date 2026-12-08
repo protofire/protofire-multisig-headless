@@ -89,6 +89,10 @@ export const settingsNavItems = [
     label: 'Environment variables',
     href: AppRoutes.settings.environmentVariables,
   },
+  {
+    label: 'Cookies',
+    href: AppRoutes.settings.cookies,
+  },
 ]
 
 export const generalSettingsNavItems = [
@@ -107,5 +111,9 @@ export const generalSettingsNavItems = [
   {
     label: 'Environment variables',
     href: AppRoutes.settings.environmentVariables,
+  },
+  {
+    label: 'Cookies',
+    href: AppRoutes.settings.cookies,
   },
 ]

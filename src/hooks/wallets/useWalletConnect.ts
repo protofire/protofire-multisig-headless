@@ -8,6 +8,7 @@ import { selectWalletConnectApiKey, selectWalletConnectPairingCode } from '@/sto
 import useWallet from './useWallet'
 import useSafeInfo from '@/hooks/useSafeInfo'
 import useChainId from '../useChainId'
+import { BRAND_NAME } from '@/config/constants'
 
 export type SessionProposal = {
   id: number
@@ -172,8 +173,8 @@ const useWalletConnect = (): WalletConnectHook => {
           walletKitRef.current = await WalletKit.init({
             core,
             metadata: {
-              name: 'Eternal Safe Wallet',
-              description: 'Eternal Safe Wallet for Web3',
+              name: BRAND_NAME,
+              description: 'Smart contract wallet',
               url: window.location.origin,
               icons: [`${window.location.origin}/favicon.ico`],
             },

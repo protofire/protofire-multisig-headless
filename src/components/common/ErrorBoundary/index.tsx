@@ -1,7 +1,8 @@
 import { Typography, Link } from '@mui/material'
 import type { FallbackRender } from '@sentry/react'
 
-import { IS_PRODUCTION, REPO_DISCUSSIONS_URL } from '@/config/constants'
+import { IS_PRODUCTION } from '@/config/constants'
+import { PROTOFIRE_SUPPORT_LINK } from '@/config/constants.extra'
 import { AppRoutes } from '@/config/routes'
 import WarningIcon from '@/public/images/notifications/warning.svg'
 
@@ -24,7 +25,7 @@ const ErrorBoundary: FallbackRender = ({ error, componentStack }) => {
         {IS_PRODUCTION ? (
           <Typography color="text.primary">
             In case the problem persists, please check our{' '}
-            <ExternalLink href={REPO_DISCUSSIONS_URL}>Help Center</ExternalLink>.
+            <ExternalLink href={PROTOFIRE_SUPPORT_LINK}>Help Center</ExternalLink>.
           </Typography>
         ) : (
           <>

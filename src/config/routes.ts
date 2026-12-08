@@ -3,6 +3,9 @@ export const AppRoutes = {
   _offline: '/_offline',
   index: '/',
   imprint: '/imprint',
+  terms: '/terms',
+  privacy: '/privacy',
+  cookie: '/cookie',
   customChain: '/custom-chain',
   addressBook: '/address-book',
   addOwner: '/add-owner',
@@ -27,6 +30,7 @@ export const AppRoutes = {
     environmentVariables: '/settings/environment-variables',
     data: '/settings/data',
     appearance: '/settings/appearance',
+    cookies: '/settings/cookies',
   },
   transactions: {
     tx: '/transactions/tx',

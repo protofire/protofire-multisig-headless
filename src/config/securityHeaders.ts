@@ -7,11 +7,12 @@ import { IS_PRODUCTION } from '@/config/constants'
  * style-src unsafe-inline for our styled components
  * script-src unsafe-eval is needed by next.js in dev mode, otherwise only self
  * frame-ancestors can not be set via meta tag
+ * www.googletagmanager.com serves gtag.js, which is only loaded after analytics consent
  */
 export const ContentSecurityPolicy = `
  default-src 'self';
  connect-src 'self' *;
- script-src 'self' ${!IS_PRODUCTION ? "'unsafe-eval'" : "'wasm-unsafe-eval'"};
+ script-src 'self' https://www.googletagmanager.com ${!IS_PRODUCTION ? "'unsafe-eval'" : "'wasm-unsafe-eval'"};
  frame-src *;
  style-src 'self' 'unsafe-inline';
  font-src 'self' data:;

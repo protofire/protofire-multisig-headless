@@ -5,7 +5,7 @@ import { useCurrentChain } from '@/hooks/useChains'
 import { useAppSelector } from '@/store'
 import { selectRpc } from '@/store/settingsSlice'
 import LoadRPCUrl from '@/components/welcome/WelcomeLogin/LoadRPCUrl'
-import { CHAINLIST_URL } from '@/config/constants'
+import { BRAND_NAME, CHAINLIST_URL } from '@/config/constants'
 import { useEffect, useState } from 'react'
 import { useWeb3 } from '@/hooks/wallets/web3'
 import NewSafe from './NewSafe'
@@ -30,7 +30,7 @@ const WelcomeLogin = () => {
     <Paper className={css.loginCard} data-testid="welcome-login">
       <Box className={css.loginContent}>
         <Typography variant="h3" mt="auto" pt={5} fontWeight={700}>
-          Eternal Safe
+          {BRAND_NAME}
         </Typography>
         {/* TODO(eternalsafe): Gracefully handle the web3 variable loading in after sometime */}
         {(web3 || customRpcUrl) && !forceShowRpcInput ? (

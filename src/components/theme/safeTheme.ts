@@ -460,7 +460,7 @@ const createSafeTheme = (mode: PaletteMode): Theme => {
       },
       MuiSwitch: {
         defaultProps: {
-          color: isDarkMode ? undefined : 'success',
+          color: 'primary',
         },
         styleOverrides: {
           thumb: () => ({

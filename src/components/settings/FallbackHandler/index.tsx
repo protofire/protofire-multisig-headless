@@ -6,7 +6,7 @@ import type { ReactElement } from 'react'
 import EthHashInfo from '@/components/common/EthHashInfo'
 import useSafeInfo from '@/hooks/useSafeInfo'
 import { getFallbackHandlerContractDeployment } from '@/services/contracts/deployments'
-import { HelpCenterArticle } from '@/config/constants'
+import { HelpCenterArticle, BRAND_NAME } from '@/config/constants'
 import ExternalLink from '@/components/common/ExternalLink'
 
 const FALLBACK_HANDLER_VERSION = '>=1.1.1'
@@ -29,7 +29,7 @@ export const FallbackHandler = (): ReactElement | null => {
     hasFallbackHandler && safe.fallbackHandler?.value === fallbackHandlerDeployment?.networkAddresses[safe.chainId]
 
   const warning = !hasFallbackHandler ? (
-    <>Eternal Safe may not work correctly as no fallback handler is currently set.</>
+    <>{BRAND_NAME} may not work correctly as no fallback handler is currently set.</>
   ) : !isOfficial ? (
     <>
       An <b>unofficial</b> fallback handler is currently set.

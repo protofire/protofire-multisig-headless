@@ -4,7 +4,7 @@ import InputAdornment from '@mui/material/InputAdornment'
 import RotateLeftIcon from '@mui/icons-material/RotateLeft'
 import { useAppDispatch, useAppSelector } from '@/store'
 import { selectSettings, setIPFS, setRpc, setTenderly, setWalletConnectApiKey } from '@/store/settingsSlice'
-import { CHAINLIST_URL } from '@/config/constants'
+import { CHAINLIST_URL, BRAND_NAME } from '@/config/constants'
 import useChainId from '@/hooks/useChainId'
 import { useCurrentChain } from '@/hooks/useChains'
 import InfoIcon from '@/public/images/notifications/info.svg'
@@ -189,7 +189,7 @@ const EnvironmentVariables = () => {
                 <Tooltip
                   placement="top"
                   arrow
-                  title="By default Eternal Safe uses the dweb.link IPFS gateway. This IPFS gateway is only used to load the Uniswap Token List."
+                  title={`By default ${BRAND_NAME} uses the dweb.link IPFS gateway. This IPFS gateway is only used to load the Uniswap Token List.`}
                 >
                   <span>
                     <SvgIcon

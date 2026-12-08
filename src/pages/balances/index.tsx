@@ -8,6 +8,7 @@ import useBalances from '@/hooks/useBalances'
 import PagePlaceholder from '@/components/common/PagePlaceholder'
 import NoAssetsIcon from '@/public/images/balances/no-assets.svg'
 import TokenListSelect from '@/components/balances/TokenListSelect'
+import { BRAND_NAME } from '@/config/constants'
 
 const Balances: NextPage = () => {
   const { error } = useBalances()
@@ -15,7 +16,7 @@ const Balances: NextPage = () => {
   return (
     <>
       <Head>
-        <title>{'Eternal Safe – Assets'}</title>
+        <title>{`${BRAND_NAME} – Assets`}</title>
       </Head>
 
       <AssetsHeader>

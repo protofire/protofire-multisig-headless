@@ -1,6 +1,7 @@
 import { Box, Typography } from '@mui/material'
 import { SafeCreationStatus } from '@/components/new-safe/create/steps/StatusStep/useSafeCreation'
 import LoadingSpinner, { SpinnerStatus } from '@/components/new-safe/create/steps/StatusStep/LoadingSpinner'
+import { BRAND_NAME } from '@/config/constants'
 
 const getStep = (status: SafeCreationStatus) => {
   const ERROR_TEXT = 'Please cancel the process or retry the transaction.'
@@ -49,7 +50,7 @@ const getStep = (status: SafeCreationStatus) => {
     case SafeCreationStatus.INDEX_FAILED:
       return {
         description: 'Your Safe Account is successfully created!',
-        instruction: 'You can already open Eternal Safe.',
+        instruction: `You can already open ${BRAND_NAME}.`,
       }
   }
 }
