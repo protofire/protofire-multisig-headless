@@ -15,6 +15,7 @@ import {
   extractWalletConnectTxParams,
   WALLET_CONNECT_RETURN_TO_QUERY_PARAM,
 } from '@/utils/wallet-connect'
+import { BRAND_NAME } from '@/config/constants'
 
 type WalletConnectTxParams = NonNullable<ReturnType<typeof extractWalletConnectTxParams>>
 
@@ -61,7 +62,7 @@ const WalletConnectTransactionPage = () => {
   const txParams = extractWalletConnectTxParams(pendingRequest, chainId, safeAddress)
 
   useEffect(() => {
-    document.title = 'Eternal Safe - WalletConnect Transaction'
+    document.title = `${BRAND_NAME} - WalletConnect Transaction`
   }, [])
 
   useEffect(() => {
@@ -135,7 +136,7 @@ const WalletConnectTransactionPage = () => {
   return (
     <>
       <Head>
-        <title>Eternal Safe - WalletConnect Transaction</title>
+        <title>{`${BRAND_NAME} - WalletConnect Transaction`}</title>
       </Head>
       <TxModalDialog open onClose={() => void handleReject()} fullWidth>
         <TxLayout title="Confirm transaction" subtitle="WalletConnect transaction request" step={0}>

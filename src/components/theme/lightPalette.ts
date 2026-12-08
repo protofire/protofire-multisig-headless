@@ -5,15 +5,15 @@ const lightPalette = {
     disabled: '#DDDEE0',
   },
   primary: {
-    dark: '#3c3c3c',
-    main: '#121312',
-    light: '#636669',
+    dark: '#0A1428',
+    main: '#0F1E3C',
+    light: '#2A3A55',
   },
   secondary: {
-    dark: '#0FDA6D',
-    main: '#12FF80',
-    light: '#B0FFC9',
-    background: '#EFFFF4',
+    dark: '#C9560A',
+    main: '#F5730D',
+    light: '#FFA24D',
+    background: '#FFF4EB',
   },
   border: {
     main: '#A1A3A7',
@@ -48,7 +48,7 @@ const lightPalette = {
     default: '#F4F4F4',
     main: '#F4F4F4',
     paper: '#FFFFFF',
-    light: '#EFFFF4',
+    light: '#FFF4EB',
   },
   backdrop: {
     main: '#636669',

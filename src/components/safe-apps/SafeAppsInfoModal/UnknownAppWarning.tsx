@@ -3,6 +3,7 @@ import { Box, Checkbox, FormControlLabel, Typography } from '@mui/material'
 import WarningAmberOutlinedIcon from '@mui/icons-material/WarningAmberOutlined'
 import lightPalette from '@/components/theme/lightPalette'
 import Domain from './Domain'
+import { BRAND_NAME } from '@/config/constants'
 
 type UnknownAppWarningProps = {
   url?: string
@@ -26,7 +27,7 @@ const UnknownAppWarning = ({ url, onHideWarning }: UnknownAppWarningProps): Reac
         </Typography>
       </Box>
       <Typography my={2} fontWeight={700} color={lightPalette.warning.main}>
-        The application you are trying to access is not in the default Eternal Safe Apps list
+        The application you are trying to access is not in the default {BRAND_NAME} Apps list
       </Typography>
 
       <Typography my={2} textAlign="center">

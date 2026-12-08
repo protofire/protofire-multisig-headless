@@ -32,6 +32,7 @@ import { customTokensSlice } from './customTokensSlice'
 import { customCollectiblesSlice } from '@/store/customCollectiblesSlice'
 import { addedTxsSlice } from './addedTxsSlice'
 import { collectiblesBalanceSlice } from '@/store/collectiblesBalancesSlice'
+import { cookiesAndTermsSlice } from './cookiesAndTermsSlice'
 
 const rootReducer = combineReducers({
   [chainsSlice.name]: chainsSlice.reducer,
@@ -55,6 +56,7 @@ const rootReducer = combineReducers({
   [customTokensSlice.name]: customTokensSlice.reducer,
   [customCollectiblesSlice.name]: customCollectiblesSlice.reducer,
   [addedTxsSlice.name]: addedTxsSlice.reducer,
+  [cookiesAndTermsSlice.name]: cookiesAndTermsSlice.reducer,
 })
 
 const persistedSlices: (keyof PreloadedState<RootState>)[] = [
@@ -70,6 +72,7 @@ const persistedSlices: (keyof PreloadedState<RootState>)[] = [
   customTokensSlice.name,
   customCollectiblesSlice.name,
   addedTxsSlice.name,
+  cookiesAndTermsSlice.name,
 ]
 
 export const getPersistedState = () => {

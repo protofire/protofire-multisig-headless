@@ -24,6 +24,7 @@ import { AppRoutes } from '@/config/routes'
 import ErrorMessage from '@/components/tx/ErrorMessage'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
+import { BRAND_NAME } from '@/config/constants'
 
 export type TxSimulationProps = {
   transactions?: SimulationTxParams['transactions']
@@ -146,7 +147,7 @@ export const TxSimulation = (props: TxSimulationProps): ReactElement | null => {
     return (
       <ErrorMessage level="info">
         <Typography fontWeight="bold">Tenderly not configured</Typography>
-        You can connect your Tenderly account to Eternal Safe in order to simulate transactions.{' '}
+        You can connect your Tenderly account to {BRAND_NAME} in order to simulate transactions.{' '}
         <Link href={{ pathname: AppRoutes.settings.environmentVariables, query: router.query }} legacyBehavior passHref>
           <MuiLink>Configure Tenderly</MuiLink>
         </Link>

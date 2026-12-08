@@ -17,6 +17,7 @@ import lightPalette from '@/components/theme/lightPalette'
 import { useCurrentChain } from '@/hooks/useChains'
 import { usePendingSafe } from './usePendingSafe'
 import useSyncSafeCreationStep from '../../useSyncSafeCreationStep'
+import { BRAND_NAME } from '@/config/constants'
 
 export const getInitialCreationStatus = (): SafeCreationStatus => SafeCreationStatus.AWAITING
 
@@ -97,7 +98,7 @@ export const CreateSafeStatus = ({ setProgressColor, setStep }: StepRenderProps<
           <Divider />
           <Box className={layoutCss.row}>
             <Button data-testid="start-using-safe-btn" variant="contained" onClick={onFinish}>
-              Start using Eternal Safe
+              Start using {BRAND_NAME}
             </Button>
           </Box>
         </>

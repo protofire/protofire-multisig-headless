@@ -9,7 +9,8 @@ import {
 import HelpCenterIcon from '@/public/images/sidebar/help-center.svg'
 import { ListItem } from '@mui/material'
 import DebugToggle from '../DebugToggle'
-import { REPO_DISCUSSIONS_URL, IS_PRODUCTION } from '@/config/constants'
+import { IS_PRODUCTION } from '@/config/constants'
+import { PROTOFIRE_SUPPORT_LINK } from '@/config/constants.extra'
 
 const SidebarFooter = (): ReactElement => {
   return (
@@ -21,7 +22,7 @@ const SidebarFooter = (): ReactElement => {
       )}
 
       <ListItem disablePadding>
-        <a target="_blank" rel="noopener noreferrer" href={REPO_DISCUSSIONS_URL} style={{ width: '100%' }}>
+        <a target="_blank" rel="noopener noreferrer" href={PROTOFIRE_SUPPORT_LINK} style={{ width: '100%' }}>
           <SidebarListItemButton>
             <SidebarListItemIcon color="primary">
               <HelpCenterIcon />

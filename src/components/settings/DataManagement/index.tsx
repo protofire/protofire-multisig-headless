@@ -18,6 +18,7 @@ import { SAFE_EXPORT_VERSION } from '@/components/settings/DataManagement/useGlo
 import { FileListCard } from '@/components/settings/DataManagement/FileListCard'
 
 import css from './styles.module.css'
+import { BRAND_NAME } from '@/config/constants'
 
 const getExportFileName = () => {
   const today = new Date().toISOString().slice(0, 10)
@@ -123,7 +124,7 @@ const DataManagement = () => {
                   mr: 0.5,
                 }}
               />
-              Because Eternal Safe does not rely on any backend, it is even more important to keep a backup of this
+              Because {BRAND_NAME} does not rely on any backend, it is even more important to keep a backup of this
               data. If you ever switch to a new browser or onboard another signer, this is the best way to get setup.
             </Typography>
           </Grid>

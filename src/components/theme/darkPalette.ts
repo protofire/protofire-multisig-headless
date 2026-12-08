@@ -5,15 +5,15 @@ const darkPalette = {
     disabled: '#636669',
   },
   primary: {
-    dark: '#0cb259',
-    main: '#12FF80',
-    light: '#A1A3A7',
+    dark: '#C9560A',
+    main: '#FF8A2B',
+    light: '#FFB067',
   },
   secondary: {
-    dark: '#636669',
-    main: '#FFFFFF',
-    light: '#12FF80',
-    background: '#303033',
+    dark: '#8B96A8',
+    main: '#F2F4F7',
+    light: '#2A3A55',
+    background: '#1A1410',
   },
   border: {
     main: '#636669',
@@ -48,7 +48,7 @@ const darkPalette = {
     default: '#121312',
     main: '#121312',
     paper: '#1C1C1C',
-    light: '#1B2A22',
+    light: '#1A1410',
   },
   backdrop: {
     main: '#636669',

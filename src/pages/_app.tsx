@@ -34,6 +34,9 @@ import WalletConnectTransactionHandler from '@/components/common/WalletConnectTr
 import { ConfirmationDialogProvider } from '@/components/common/ConfirmationDialog'
 import { useMagicLink } from '@/hooks/useMagicLink'
 import { useMagicNetwork } from '@/hooks/useMagicNetwork'
+import CookieBannerPopup from '@/components/common/CookieAndTermBanner'
+import Analytics from '@/services/analytics/Analytics'
+import { BRAND_NAME } from '@/config/constants'
 
 const InitApp = (): null => {
   useAdjustUrl()
@@ -96,7 +99,7 @@ const WebCoreApp = ({
   return (
     <StoreHydrator>
       <Head>
-        <title key="default-title">{'Eternal Safe'}</title>
+        <title key="default-title">{BRAND_NAME}</title>
         <MetaTags />
       </Head>
 
@@ -110,7 +113,11 @@ const WebCoreApp = ({
             <Component {...pageProps} key={safeKey} />
           </PageLayout>
 
+          <CookieBannerPopup />
+
           <Notifications />
+
+          <Analytics />
         </AppProviders>
       </CacheProvider>
     </StoreHydrator>

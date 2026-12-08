@@ -5,6 +5,7 @@ import CheckFilled from '@/public/images/common/check-filled.svg'
 
 import WelcomeLogin from './WelcomeLogin'
 import SafeListDrawer from '@/components/welcome/SafeListDrawer'
+import { BRAND_NAME } from '@/config/constants'
 
 const BulletListItem = ({ text }: { text: string }) => (
   <li>
@@ -29,18 +30,24 @@ const NewSafe = () => {
             </Box>
 
             <Typography variant="h1" fontSize={[44, null, 52]} lineHeight={1} letterSpacing={-1.5} color="static.main">
-              A decentralized UI for Safe.
+              Own your assets onchain securely
             </Typography>
 
             <Typography mb={1} color="static.main">
-              You are currently interacting with Eternal Safe, a fork of {'Safe{Wallet}'}.
+              You are currently interacting with {BRAND_NAME}.
             </Typography>
 
             <ul className={css.bulletList}>
+              <BulletListItem text="Non-custodial" />
+              <BulletListItem text="Built on Safe protocol" />
               <BulletListItem text="Requires no backend services" />
-              <BulletListItem text="Can be run completely locally" />
-              <BulletListItem text="Funded by the Safe Grants Program" />
             </ul>
+
+            <Typography variant="caption" component="p" color="static.main" className={css.disclaimer}>
+              {BRAND_NAME} is an independent interface built on the open-source Safe smart contracts. It is not a Safe
+              product and is not endorsed or sponsored by Safe Ecosystem Foundation or Safe Labs. &ldquo;Safe&rdquo; is
+              a trademark of its respective owner.
+            </Typography>
           </div>
         </Grid>
       </Grid>
