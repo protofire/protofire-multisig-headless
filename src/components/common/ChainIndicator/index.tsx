@@ -29,6 +29,12 @@ const fallbackChainConfig = {
   },
 }
 
+// Chain logo shipped with the network config (not part of the SDK's ChainInfo type)
+const getConfigChainLogo = (chainConfig: object): string | undefined => {
+  const logo = (chainConfig as { chainLogoUri?: unknown }).chainLogoUri
+  return typeof logo === 'string' && logo ? logo : undefined
+}
+
 const ChainIndicator = ({
   chainId,
   className,
@@ -62,7 +68,9 @@ const ChainIndicator = ({
     >
       {showLogo && (
         <img
-          src={getChainLogo(chainConfig.chainId, chainConfig?.nativeCurrency?.logoUri)}
+          src={
+            getConfigChainLogo(chainConfig) || getChainLogo(chainConfig.chainId, chainConfig?.nativeCurrency?.logoUri)
+          }
           alt={`${chainConfig.chainName} Logo`}
           width={24}
           height={24}

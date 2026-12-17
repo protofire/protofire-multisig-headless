@@ -359,9 +359,9 @@ describe('useGlobalImportFileParser', () => {
 
   it('should sanitize imported v2.5 custom chains', () => {
     const validChain = {
-      chainId: '84532',
+      chainId: '9988776',
       chainName: 'Base Sepolia',
-      shortName: 'base-sepolia',
+      shortName: 'custom-test',
       custom: true,
       description: '',
       chainLogoUri: null,
@@ -431,8 +431,8 @@ describe('useGlobalImportFileParser', () => {
 
     expect(result.current.customChains).toEqual([
       expect.objectContaining({
-        chainId: '84532',
-        shortName: 'base-sepolia',
+        chainId: '9988776',
+        shortName: 'custom-test',
         custom: true,
       }),
     ])
@@ -466,7 +466,7 @@ describe('useGlobalImportFileParser', () => {
 
     const collidingByShortName = {
       ...collidingById,
-      chainId: '84532',
+      chainId: '9988776',
       shortName: 'eth',
     }
 
@@ -522,9 +522,9 @@ describe('useGlobalImportFileParser', () => {
 
   it('should drop imported v2.5 custom chains with incomplete multisend overrides', () => {
     const invalidMultisendChain = {
-      chainId: '84532',
+      chainId: '9988776',
       chainName: 'Base Sepolia',
-      shortName: 'base-sepolia',
+      shortName: 'custom-test',
       custom: true,
       description: '',
       chainLogoUri: null,

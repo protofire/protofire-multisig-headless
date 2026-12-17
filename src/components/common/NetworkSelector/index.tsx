@@ -18,6 +18,7 @@ import { removeChain } from '@/store/customChainsSlice'
 import { showNotification } from '@/store/notificationsSlice'
 import { setRpc } from '@/store/settingsSlice'
 import { useConfirmationDialog } from '@/components/common/ConfirmationDialog'
+import { CUSTOM_CHAINS_ENABLED } from '@/config/constants'
 
 const keepPathRoutes = [AppRoutes.welcome.index, AppRoutes.newSafe.load, AppRoutes.newSafe.create]
 
@@ -112,7 +113,7 @@ const NetworkSelector = (props: { onChainSelect?: () => void }): ReactElement =>
     event.preventDefault() // Prevent the link click
     const newChainId = event.target.value
     // Handle the custom chain option
-    if (newChainId === CUSTOM_CHAIN_VALUE) {
+    if (newChainId === CUSTOM_CHAIN_VALUE && CUSTOM_CHAINS_ENABLED) {
       router.push(AppRoutes.customChain)
       return
     }
@@ -185,15 +186,17 @@ const NetworkSelector = (props: { onChainSelect?: () => void }): ReactElement =>
       {testNets.map((chain) => renderMenuItem(chain))}
 
       {/* Create Custom Chain Option */}
-      <Divider sx={{ my: 1 }} />
-      <MenuItem value={CUSTOM_CHAIN_VALUE} className={css.menuItem}>
-        <Link href={AppRoutes.customChain} onClick={props.onChainSelect} className={css.item}>
-          <div style={{ display: 'flex', alignItems: 'center' }}>
-            <AddCircleOutlineIcon sx={{ mr: 1, fontSize: '1rem' }} />
-            <span>Create Custom Chain</span>
-          </div>
-        </Link>
-      </MenuItem>
+      {CUSTOM_CHAINS_ENABLED && <Divider sx={{ my: 1 }} />}
+      {CUSTOM_CHAINS_ENABLED && (
+        <MenuItem value={CUSTOM_CHAIN_VALUE} className={css.menuItem}>
+          <Link href={AppRoutes.customChain} onClick={props.onChainSelect} className={css.item}>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <AddCircleOutlineIcon sx={{ mr: 1, fontSize: '1rem' }} />
+              <span>Create Custom Chain</span>
+            </div>
+          </Link>
+        </MenuItem>
+      )}
     </Select>
   ) : (
     <Skeleton width={94} height={31} sx={{ mx: 2 }} />

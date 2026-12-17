@@ -2,6 +2,7 @@ import { renderHook } from '@/tests//test-utils'
 import useSafeNotifications from '../../hooks/useSafeNotifications'
 import useSafeInfo from '../../hooks/useSafeInfo'
 import { showNotification } from '@/store/notificationsSlice'
+import { REPO_LATEST_RELEASE_URL } from '@/config/constants'
 
 // mock showNotification
 jest.mock('@/store/notificationsSlice', () => {
@@ -145,7 +146,7 @@ describe('useSafeNotifications', () => {
             Protofire Multisig may not work correctly, proceed at your own risk.`,
         groupKey: 'invalid-mastercopy',
         link: {
-          href: 'https://github.com/eternalsafe/wallet/releases/latest',
+          href: REPO_LATEST_RELEASE_URL,
           title: 'Check for Protofire Multisig updates',
         },
       })
