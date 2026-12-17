@@ -8,6 +8,14 @@ import { useRouter } from 'next/router'
 import useChains from '@/hooks/useChains'
 import { useConfirmationDialog } from '@/components/common/ConfirmationDialog'
 
+const mockFlags = { customChainsEnabled: true }
+jest.mock('@/config/constants', () => ({
+  ...jest.requireActual('@/config/constants'),
+  get CUSTOM_CHAINS_ENABLED() {
+    return mockFlags.customChainsEnabled
+  },
+}))
+
 jest.mock('next/navigation', () => ({
   useSearchParams: jest.fn(),
 }))
@@ -108,6 +116,7 @@ describe('useMagicNetwork', () => {
 
   beforeEach(() => {
     jest.clearAllMocks()
+    mockFlags.customChainsEnabled = true
     mockUseChains.mockReturnValue({ configs: [] })
     mockUseRouter.mockReturnValue({
       pathname: '/',
@@ -336,6 +345,29 @@ describe('useMagicNetwork', () => {
       )
     })
 
+    expect(upsertChain).not.toHaveBeenCalled()
+    expect(setRpc).not.toHaveBeenCalled()
+  })
+
+  it('ignores network URL params when custom chains are disabled', async () => {
+    mockFlags.customChainsEnabled = false
+    mockUseSearchParams.mockReturnValue(
+      createSearchParams({
+        chainId: '84532',
+        chain: 'Base Sepolia',
+        rpc: 'https://sepolia.base.org',
+        shortName: 'base-sepolia',
+        currency: 'Ether',
+        symbol: 'ETH',
+      }),
+    )
+
+    renderHook(() => useMagicNetwork())
+
+    await waitFor(() => {
+      expect(showNotification).toHaveBeenCalledWith(expect.objectContaining({ groupKey: 'magic-network-disabled' }))
+    })
+    expect(confirmMock).not.toHaveBeenCalled()
     expect(upsertChain).not.toHaveBeenCalled()
     expect(setRpc).not.toHaveBeenCalled()
   })

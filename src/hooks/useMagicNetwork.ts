@@ -7,6 +7,7 @@ import { type RPC_AUTHENTICATION } from '@safe-global/safe-gateway-typescript-sd
 import useChains from './useChains'
 import { showNotification } from '@/store/notificationsSlice'
 import { useRouter } from 'next/router'
+import { CUSTOM_CHAINS_ENABLED } from '@/config/constants'
 import { useConfirmationDialog } from '@/components/common/ConfirmationDialog'
 import {
   clearMagicNetworkParams,
@@ -31,6 +32,18 @@ export const useMagicNetwork = (): void => {
 
       // Return if no RPC param, chainId or chainName
       if (!hasRequiredMagicNetworkParams(params)) return
+
+      if (!CUSTOM_CHAINS_ENABLED) {
+        dispatch(
+          showNotification({
+            message: 'Custom networks are not supported in this app.',
+            groupKey: 'magic-network-disabled',
+            variant: 'error',
+          }),
+        )
+        clearMagicNetworkParams(router)
+        return
+      }
 
       const existingChain = supportedChains.configs.find((chain) => chain.chainId === params.chainIdParam)
       const validationError = getMagicNetworkValidationError(params, existingChain, supportedChains.configs)

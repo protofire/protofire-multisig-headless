@@ -16,31 +16,9 @@ const chains = networks.reduce<Chains>((result, { shortName, chainId }) => {
   return result
 }, {})
 
-// Keep Sonic available until protocol-kit ships the shortName mapping in this app's pinned version.
-chains.sonic = '146'
-
-const ChainLogos = {
-  [chains.eth]: '/images/networks/mainnet.svg',
-  [chains.bnb]: '/images/networks/bnb.svg',
-  [chains.oeth]: '/images/networks/optimism.svg',
-  [chains.gno]: '/images/networks/gno.png',
-  [chains.matic]: '/images/networks/polygon.svg',
-  [chains.aurora]: '/images/networks/aurora.svg',
-  [chains.base]: '/images/networks/base.svg',
-  [chains.zkevm]: '/images/networks/polygon.svg',
-  [chains.zksync]: '/images/networks/zksync.svg',
-  [chains.celo]: '/images/networks/celo.svg',
-  [chains.arb1]: '/images/networks/arb.svg',
-  [chains.avax]: '/images/networks/avax.svg',
-  [chains.sonic]: '/images/networks/sonic.svg',
-  [chains.sep]: '/images/networks/sep.png',
-}
-
-export const getChainLogo = (chainId: string, backup?: string) => {
-  if (!ChainLogos[chainId]) {
-    return backup || '/images/networks/unknown.png'
-  }
-  return ChainLogos[chainId]
+// Built-in networks ship their own logo (chainLogoUri); this is the fallback for anything else
+export const getChainLogo = (_chainId: string, backup?: string) => {
+  return backup || '/images/networks/unknown.png'
 }
 
 export default chains

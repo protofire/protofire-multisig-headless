@@ -5,12 +5,12 @@ import { useRouter } from 'next/router'
 import { Box, Button, Checkbox, Container, FormControlLabel, Grid, TextField, Typography, Paper } from '@mui/material'
 import { AppRoutes } from '@/config/routes'
 import { ethers } from 'ethers'
-import { BRAND_NAME } from '@/config/constants'
+import { BRAND_NAME, CUSTOM_CHAINS_ENABLED } from '@/config/constants'
 
 const WEB_URL_PROTOCOLS = new Set(['http:', 'https:'])
 const RPC_URL_PROTOCOLS = new Set(['http:', 'https:', 'ws:', 'wss:'])
 
-const CustomChain: NextPage = () => {
+const CustomChainForm = () => {
   const router = useRouter()
   const [formValues, setFormValues] = useState({
     chainId: '',
@@ -326,6 +326,29 @@ const CustomChain: NextPage = () => {
       </Container>
     </>
   )
+}
+
+const CustomChain: NextPage = () => {
+  if (!CUSTOM_CHAINS_ENABLED) {
+    return (
+      <>
+        <Head>
+          <title>{`${BRAND_NAME} – Custom networks`}</title>
+        </Head>
+        <Container maxWidth="sm" sx={{ py: 8, textAlign: 'center' }}>
+          <Typography variant="h3" mb={2}>
+            Custom networks are not available
+          </Typography>
+          <Typography mb={3}>Please choose one of the supported networks.</Typography>
+          <Button variant="contained" href={AppRoutes.welcome.index}>
+            Go to home
+          </Button>
+        </Container>
+      </>
+    )
+  }
+
+  return <CustomChainForm />
 }
 
 export default CustomChain

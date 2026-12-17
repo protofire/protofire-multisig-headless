@@ -2,6 +2,14 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useRouter } from 'next/router'
 import CustomChain from '@/pages/custom-chain'
 
+const mockFlags = { customChainsEnabled: true }
+jest.mock('@/config/constants', () => ({
+  ...jest.requireActual('@/config/constants'),
+  get CUSTOM_CHAINS_ENABLED() {
+    return mockFlags.customChainsEnabled
+  },
+}))
+
 jest.mock('next/router', () => ({
   useRouter: jest.fn(),
 }))
@@ -33,6 +41,7 @@ describe('custom-chain page', () => {
 
   beforeEach(() => {
     jest.clearAllMocks()
+    mockFlags.customChainsEnabled = true
     mockUseRouter.mockReturnValue({
       push: pushMock,
       back: backMock,
@@ -99,5 +108,13 @@ describe('custom-chain page', () => {
 
     expect(await screen.findByText('Chain ID must be greater than 0')).toBeInTheDocument()
     expect(pushMock).not.toHaveBeenCalled()
+  })
+
+  it('shows a not-available message instead of the form when custom chains are disabled', () => {
+    mockFlags.customChainsEnabled = false
+    render(<CustomChain />)
+
+    expect(screen.getByText('Custom networks are not available')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Add Network' })).not.toBeInTheDocument()
   })
 })

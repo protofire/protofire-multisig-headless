@@ -64,6 +64,10 @@ export const TWITTER_URL = 'https://twitter.com/safe'
 // Branding
 export const BRAND_NAME = process.env.NEXT_PUBLIC_BRAND_NAME || 'Protofire Multisig'
 
+// User-defined (custom) networks: the "Create Custom Chain" form, network URL params and saved custom chains.
+// Disabled unless explicitly enabled at build time.
+export const CUSTOM_CHAINS_ENABLED = process.env.NEXT_PUBLIC_ENABLE_CUSTOM_CHAINS === 'true'
+
 // Google Analytics (loaded only after the user consents to analytics cookies)
 export const PROD_GA_TRACKING_ID = process.env.NEXT_PUBLIC_PROD_GA_TRACKING_ID || ''
 export const TEST_GA_TRACKING_ID = process.env.NEXT_PUBLIC_TEST_GA_TRACKING_ID || ''
