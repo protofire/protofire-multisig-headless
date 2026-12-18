@@ -15,6 +15,8 @@ import { sameString } from '@safe-global/protocol-kit/dist/src/utils'
 import { useAppSelector } from '@/store'
 import { selectTokens } from '@/store/balancesSlice'
 import isEqual from 'lodash/isEqual'
+import { useHasFeature } from '@/hooks/useChains'
+import { FEATURES } from '@/utils/chains'
 
 const DEFAULT_TOKEN_INFO = {
   decimals: 18,
@@ -99,16 +101,27 @@ export const useLoadSpendingLimits = (): AsyncResult<SpendingLimitState[]> => {
   const chainId = useChainId()
   const provider = useWeb3ReadOnly()
   const tokenInfoFromBalances = useAppSelector(selectTokens, isEqual)
+  // Spending limits are disabled in Protofire Multisig: nothing is loaded even if a Safe has the allowance module enabled
+  const isEnabled = useHasFeature(FEATURES.SPENDING_LIMIT)
 
   const [data, error, loading] = useAsync<SpendingLimitState[] | undefined>(
     () => {
-      if (!provider || !safeLoaded || !safe.modules || !tokenInfoFromBalances) return
+      if (!isEnabled || !provider || !safeLoaded || !safe.modules || !tokenInfoFromBalances) return
 
       return getSpendingLimits(provider, safe.modules, safeAddress, chainId, tokenInfoFromBalances)
     },
     // Need to check length of modules array to prevent new request every time Safe info polls
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [provider, safeLoaded, safe.modules?.length, tokenInfoFromBalances, safeAddress, chainId, safe.txHistoryTag],
+    [
+      isEnabled,
+      provider,
+      safeLoaded,
+      safe.modules?.length,
+      tokenInfoFromBalances,
+      safeAddress,
+      chainId,
+      safe.txHistoryTag,
+    ],
     false,
   )
 

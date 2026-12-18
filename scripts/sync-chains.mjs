@@ -22,7 +22,6 @@ import { fileURLToPath } from 'node:url'
 
 const requireCjs = createRequire(import.meta.url)
 const deployments = requireCjs('@safe-global/safe-deployments')
-const modules = requireCjs('@safe-global/safe-modules-deployments')
 
 const GATEWAY_URL = process.env.GATEWAY_URL || 'https://gateway.safe.protofire.io'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -45,7 +44,6 @@ const APP_FEATURES = new Set([
   'TX_SIMULATION',
   'DEFAULT_TOKENLIST',
   'DOMAIN_LOOKUP',
-  'SPENDING_LIMIT',
 ])
 
 const hasSafeContracts = (chainId) => {
@@ -61,9 +59,6 @@ const hasSafeContracts = (chainId) => {
     deployments.getCreateCallDeployment,
   ].every((getter) => !!getter(filter)?.networkAddresses[chainId])
 }
-
-const hasAllowanceModule = (chainId) =>
-  !!modules.getAllowanceModuleDeployment({ network: chainId })?.networkAddresses[chainId]
 
 // fetch() without a timeout can hang install/build forever when the gateway or CDN stalls
 const fetchWithTimeout = (url) => fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
@@ -119,9 +114,6 @@ const downloadLogo = async (uri, dir, chainId, fallback) => {
 }
 
 const toAppChain = async (chain) => {
-  const features = chain.features.filter((f) => APP_FEATURES.has(f))
-  const withoutSpendingLimit = features.filter((f) => f !== 'SPENDING_LIMIT' || hasAllowanceModule(chain.chainId))
-
   const [chainLogoUri, currencyLogoUri] = await Promise.all([
     downloadLogo(chain.chainLogoUri, 'networks', chain.chainId, null),
     downloadLogo(chain.nativeCurrency.logoUri, 'chains', chain.chainId, ''),
@@ -142,7 +134,7 @@ const toAppChain = async (chain) => {
     blockExplorerUriTemplate: chain.blockExplorerUriTemplate,
     disabledWallets: chain.disabledWallets,
     ensRegistryAddress: chain.ensRegistryAddress,
-    features: withoutSpendingLimit,
+    features: chain.features.filter((f) => APP_FEATURES.has(f)),
     gasPrice: chain.gasPrice,
     // Note: the app does not connect to these automatically, users set their own RPC or use their wallet
     publicRpcUri: chain.publicRpcUri,

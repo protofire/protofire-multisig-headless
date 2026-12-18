@@ -1,3 +1,4 @@
+import { FEATURES } from '@/utils/chains'
 import { selectChains } from '@/store/chainsSlice'
 import getChainsConfig from '@/config/supportedChains'
 import type { RootState } from '@/store'
@@ -42,6 +43,12 @@ describe('built-in chains', () => {
   it('has unique chain ids and short names', () => {
     expect(new Set(chains.map((c) => c.chainId)).size).toBe(chains.length)
     expect(new Set(chains.map((c) => c.shortName)).size).toBe(chains.length)
+  })
+
+  it('does not enable spending limits on any network', () => {
+    expect(
+      chains.filter((c) => (c.features as string[]).includes(FEATURES.SPENDING_LIMIT)).map((c) => c.chainId),
+    ).toEqual([])
   })
 
   it('does not ship excluded networks', () => {
